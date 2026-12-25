@@ -96,7 +96,7 @@ export default function CartPage() {
           {/* Cart Item List */}
           <div className="lg:col-span-2 space-y-4">
             {items.map((item) => (
-              <div key={item.id} className="bg-white rounded-2xl border border-border p-5 flex gap-5 hover:shadow-md transition-all">
+              <div key={item.id} className="bg-white rounded-2xl border border-border p-4 sm:p-5 flex gap-4 sm:gap-5 hover:shadow-md transition-all">
                 <div className="w-24 h-24 bg-surface rounded-xl overflow-hidden shrink-0 border border-border">
                   {item.productImage ? (
                     <img src={item.productImage} alt={item.productName} className="w-full h-full object-cover" />
@@ -106,8 +106,8 @@ export default function CartPage() {
                 </div>
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div className="flex justify-between items-start gap-4">
-                    <div>
-                      <h3 className="font-display font-bold text-primary text-lg truncate">{item.productName}</h3>
+                    <div className="min-w-0">
+                      <h3 className="font-display font-bold text-primary text-lg leading-snug">{item.productName}</h3>
                       {item.variantName && (
                         <span className="inline-block bg-surface text-muted-foreground text-xs font-semibold px-2.5 py-0.5 rounded-md mt-1 border border-border">
                           {item.variantName}
@@ -117,13 +117,13 @@ export default function CartPage() {
                     <button 
                       type="button"
                       onClick={() => handleRemove(item.id)} 
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors text-xl leading-none"
+                      className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors text-xl leading-none"
                       title="Remove item"
                     >
                       ×
                     </button>
                   </div>
-                  <div className="flex items-center justify-between mt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
                     <div className="flex items-center border border-border rounded-xl bg-surface overflow-hidden">
                       <button 
                         type="button"

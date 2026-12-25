@@ -24,11 +24,11 @@ export default function Navigation() {
 
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-border shadow-xs">
-      <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="text-base sm:text-[26px] font-bold text-primary tracking-tight font-display whitespace-nowrap">
+            <span className="text-[15px] sm:text-[26px] font-bold text-primary tracking-tight font-display whitespace-nowrap">
               🌿 Gorla Pothanna Farms
             </span>
           </Link>
@@ -53,9 +53,9 @@ export default function Navigation() {
           </div>
 
           {/* Action Icons */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-1 sm:gap-5">
             {/* Location Selector */}
-            <button type="button" className="text-foreground hover:text-primary transition-colors p-1" title="Delivery Location">
+            <button type="button" className="hidden min-[350px]:block text-foreground hover:text-primary transition-colors p-1" title="Delivery Location">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
