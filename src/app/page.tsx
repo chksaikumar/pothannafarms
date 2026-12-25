@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FarmField } from '@/components/farm-field'
 
 const categories = [
   {
@@ -9,7 +10,7 @@ const categories = [
   {
     name: 'Farm Eggs',
     slug: 'eggs',
-    image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=800&q=80',
   },
   {
     name: 'Country Chicken',
@@ -36,7 +37,7 @@ export default function Home() {
         <div className="relative rounded-[28px] overflow-hidden min-h-[500px] lg:min-h-[580px] flex items-center shadow-md">
           {/* Hero Background Image */}
           <div 
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 hover:scale-105"
+            className="hero-photo absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: `url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=85')`,
             }}
@@ -45,14 +46,18 @@ export default function Home() {
           {/* Soft Dark Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
 
+          <FarmField />
+
           {/* Hero Content */}
-          <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-2xl text-white">
+          <div className="hero-words relative z-10 p-8 pb-36 sm:p-12 sm:pb-40 lg:p-16 lg:pb-44 max-w-2xl text-white">
             <span className="inline-block bg-white/20 backdrop-blur-md text-white text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 border border-white/30">
               ROOTED IN TRADITION
             </span>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]">
-              Fresh from Our Farm to Your Family
+              {'Fresh from Our Farm to Your Family'.split(' ').map((word, i) => (
+                <span key={word + i} className="sprout" style={{ animationDelay: `${0.15 + i * 0.08}s` }}>{word}&nbsp;</span>
+              ))}
             </h1>
 
             <p className="font-body text-base sm:text-lg opacity-90 mb-8 leading-relaxed font-normal text-white/95 max-w-xl">
@@ -98,7 +103,7 @@ export default function Home() {
             <Link 
               key={cat.name} 
               href="/shop" 
-              className="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm hover:shadow-xl transition-all duration-300 border border-border/50 block"
+              className="grow-card group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm hover:shadow-xl transition-all duration-300 border border-border/50 block"
             >
               {/* Category Card Image */}
               <img 

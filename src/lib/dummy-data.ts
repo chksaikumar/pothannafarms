@@ -44,7 +44,7 @@ export const DUMMY_CATEGORIES: Category[] = [
     name: 'Farm Fresh Eggs',
     slug: 'farm-fresh-eggs',
     description: 'Nutritious country eggs from free-range hens.',
-    imageUrl: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 'cat-3',
@@ -166,7 +166,7 @@ export const DUMMY_SUBSCRIPTIONS: SubscriptionPlan[] = [
     price: 3200,
     frequency: 'monthly',
     items: ['12 Country Eggs weekly', '500g Fresh Paneer weekly', '500g Bilona Ghee monthly'],
-    imageUrl: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?q=80&w=800&auto=format&fit=crop',
   },
   {
     id: 'sub-3',

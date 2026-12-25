@@ -28,7 +28,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="text-2xl font-bold text-primary tracking-tight font-display text-[26px]">
+            <span className="text-base sm:text-[26px] font-bold text-primary tracking-tight font-display whitespace-nowrap">
               🌿 Gorla Pothanna Farms
             </span>
           </Link>
