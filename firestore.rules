@@ -14,10 +14,12 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
     
+    // The admin pages and API trust users/{uid}.role, so nobody may choose their own.
     match /users/{userId} {
       allow read: if isOwner(userId) || isAdmin();
-      allow create: if isAuthenticated() && request.auth.uid == userId;
-      allow update: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.role == 'customer';
+      allow update: if isAdmin()
+        || (isOwner(userId) && request.resource.data.get('role', 'customer') == resource.data.get('role', 'customer'));
       allow delete: if isAdmin();
       
       match /addresses/{addressId} {

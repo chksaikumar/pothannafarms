@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { adminDb } from '@/lib/firebase/admin'
+import { adminAuth, adminDb } from '@/lib/firebase/admin'
 import { getProductById, getProductVariants } from '@/services/product.service'
+import { calculateDeliveryCharge, getDeliveryZones } from '@/services/delivery.service'
+import { isValidQuantity, orderTotal } from '@/lib/delivery-charge'
 
 export async function POST(request: NextRequest) {
   try {
-    if (!adminDb) {
+    if (!adminDb || !adminAuth) {
       return NextResponse.json({ error: 'Server not configured' }, { status: 500 })
     }
 
@@ -26,8 +28,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     
-    const { items, shippingAddress, couponId, deliveryCharge } = await request.json()
-    
+    try {
+      await adminAuth.verifyIdToken(authHeader.replace('Bearer ', ''))
+    } catch {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    // Prices, discounts and delivery are worked out here. Amounts sent by the browser are ignored.
+    const { items, shippingAddress, couponId } = await request.json()
+    if (!Array.isArray(items) || items.length === 0 || !items.every(item => isValidQuantity(item?.quantity))) {
+      return NextResponse.json({ error: 'Invalid items' }, { status: 400 })
+    }
+
     let subtotal = 0
     let discount = 0
     
@@ -64,8 +76,8 @@ export async function POST(request: NextRequest) {
       }
     }
     
-    const tax = Math.floor(subtotal * 0.05)
-    const total = subtotal - discount + deliveryCharge + tax
+    const deliveryCharge = calculateDeliveryCharge(await getDeliveryZones(), String(shippingAddress?.pincode ?? ''), subtotal)
+    const total = orderTotal(subtotal, discount, deliveryCharge)
     
     const options = {
       amount: total,
