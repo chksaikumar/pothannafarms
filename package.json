@@ -11,7 +11,8 @@
     "emulators:start": "firebase emulators:start --only firestore,storage,auth,functions",
     "emulators:export": "firebase emulators:export .firebase/emulator-data",
     "seed": "npx tsx scripts/seed.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "tsx --test tests/checkout.test.ts",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-pothana \"tsx --test tests/rules.test.ts\""
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -31,6 +32,7 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.15.18",
     "@types/react": "^19.1.4",

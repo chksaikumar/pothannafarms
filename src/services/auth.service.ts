@@ -9,7 +9,7 @@ import {
   onAuthStateChanged as onAuthStateChangedListener,
   updateProfile
 } from 'firebase/auth'
-import { doc, setDoc } from 'firebase/firestore'
+import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { 
   UserProfile, UserRole, Address, Product, ProductVariant, 
   CartItem, WishlistItem, Order, OrderItem, Payment, Coupon, 
@@ -42,11 +42,13 @@ export const signInWithGoogle = async () => {
   const res = await signInWithPopup(auth, provider)
   if (res.user) {
     const userRef = doc(db, 'users', res.user.uid)
+    // Set the role only on the first sign-in. The rules refuse a change, and it would demote an admin.
+    const isNew = !(await getDoc(userRef)).exists()
     await setDoc(userRef, {
       uid: res.user.uid,
       email: res.user.email,
       displayName: res.user.displayName || '',
-      role: 'customer',
+      ...(isNew ? { role: 'customer' } : {}),
       emailVerified: res.user.emailVerified,
       updatedAt: new Date(),
     }, { merge: true })
